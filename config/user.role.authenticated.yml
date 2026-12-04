@@ -6,6 +6,7 @@ dependencies:
     - filter.format.webform_default
   module:
     - filter
+    - media
     - system
 _core:
   default_config_hash: hcfESiA8tr3D1muRk2KF7tbcun16ZJlG1R5SzKGed6g
@@ -16,3 +17,4 @@ is_admin: false
 permissions:
   - 'access content'
   - 'use text format webform_default'
+  - 'view media'
