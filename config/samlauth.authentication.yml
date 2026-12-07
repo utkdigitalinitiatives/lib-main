@@ -30,8 +30,10 @@ idp_cert_encryption: ''
 unique_id_attribute: 'http://schemas.microsoft.com/identity/claims/objectidentifier'
 map_users: false
 map_users_name: false
-map_users_mail: false
-map_users_roles: {  }
+map_users_mail: true
+map_users_roles:
+  administrator: administrator
+  content_editor: content_editor
 create_users: true
 sync_name: false
 sync_mail: true
