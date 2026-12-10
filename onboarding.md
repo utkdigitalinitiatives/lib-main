@@ -227,6 +227,49 @@ git restore .ddev/config.yaml
 ddev restart
 ```
 
+### Solr indexing fails because deleted indexes have pending tasks
+
+If `Index now` fails, inspect the Drupal errors before changing Solr settings:
+
+```zsh
+ddev drush watchdog:show --type=search_api --count=10 --extended
+```
+
+An error that says an index could not be loaded, followed by `pending server
+tasks could not be executed`, can indicate an orphaned Search API task. Imported
+databases can contain tasks that reference indexes which no longer exist; in
+that case, the tasks are blocking the server, not a Solr endpoint configuration.
+
+Review the affected index ID and server in the watchdog error. Locally, remove
+only `removeIndex` tasks whose referenced index no longer exists:
+
+```zsh
+ddev drush php:eval '
+if (getenv("IS_DDEV_PROJECT") !== "true") {
+  throw new \RuntimeException("This repair is DDEV-only.");
+}
+$manager = \Drupal::entityTypeManager();
+$index_storage = $manager->getStorage("search_api_index");
+$task_storage = $manager->getStorage("search_api_task");
+$tasks = $task_storage->loadByProperties(["type" => "removeIndex"]);
+foreach ($tasks as $task) {
+  $index_id = $task->get("index_id")->value;
+  if (!$index_storage->load($index_id)) {
+    echo "Deleting orphaned removeIndex task " . $task->id()
+      . " for index " . $index_id . PHP_EOL;
+    $task->delete();
+  }
+}
+'
+```
+
+Then retry **Index now** on the affected index page, or run
+`ddev drush search-api:index <index-id>` with the index ID from the Drupal error.
+Valid pending tasks are retained and processed normally. This repair changes
+only the local database; it does not change exported configuration, connection
+settings, or production overrides. Do not clear the entire task queue or apply
+this repair to a shared environment.
+
 ### `ddev pull-assets` fails: missing `.env.assets`
 
 If you see `ERROR: Missing .ddev/.env.assets`, copy and fill in the example file:
