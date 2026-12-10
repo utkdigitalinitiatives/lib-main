@@ -2,12 +2,16 @@
 
 .utk-search-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 1px;
-  transform: translateX(15px);
 }
 
-/* Individual tab styles. */
+/* Individual tab styles */
 .utk-search-tabs .nav-link {
+  /*Variables for colours being used in this file*/
+  --utk-teal: rgb(0 117 148);
+  --utk-teal-weak: rgb(0 117 148 / 0.55);
+
   transition:
     width 0.3s ease,
     font-size 0.2s ease,
@@ -26,13 +30,14 @@
   color: var(--utk-logo--white);
 
   border-style: solid;
-  border-width: 2px;
-  border-color: var(--utk-logo--smokey);
-  border-radius: var(--utk-radius-medium) var(--utk-radius-medium) 0 0;
+  border-width: 2px 2px 0 2px;
+  border-color: var(--utk-logo--white);
+  border-radius: 0.5rem 0.5rem 0 0;
   box-sizing: border-box;
+  border-bottom-width: 2px;
 }
 
-/* Active tab. */
+/*Active tab*/
 .utk-search-tabs .nav-link.active {
   width: 290px;
   font-size: 1.15rem;
@@ -41,75 +46,37 @@
   z-index: 2;
 }
 
-/* Hover effect for inactive tabs. */
+/*Hover effect for inactive tabs*/
 .utk-search-tabs .nav-link:not(.active):hover {
   background-color: rgb(from var(--utk-teal) r g b / 0.65);
 }
 
-@media (max-width: 991px) {
-  .utk-search-tabs {
-    width: calc(100% - 10px);
-    margin-right: 5px;
-    margin-left: 5px;
-    transform: none;
-  }
+.utk--onesearch-beta-sparkle {
+  color: var(--utk-logo--orange);
+  height: 1.3em;
+  width: 1.3em;
+}
 
+.utk--onesearch-beta-wordmark {
+  font-size: 1.2em;
+}
+
+.utk--onesearch-beta-one {
+  color: var(--utk-logo--orange);
+}
+
+.utk--onesearch-beta-label {
+  font-size: 0.6em;
+}
+
+@media screen and (max-width: 767px) {
   .utk-search-tabs .nav-item {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 1 1 100%;
   }
 
   .utk-search-tabs .nav-link,
   .utk-search-tabs .nav-link.active {
     width: 100%;
     min-width: 0;
-    height: clamp(36px, calc(32px + 1.1vw), 43px);
-    gap: clamp(0.125rem, 0.5vw, 0.25rem);
-    padding-right: clamp(0.125rem, 1vw, 0.5rem);
-    padding-left: clamp(0.125rem, 1vw, 0.5rem);
-    font-size: var(--utk-homepage-body-font-size, 0.875rem);
-    white-space: nowrap;
-  }
-
-  .utk-search-tabs .nav-link img {
-    max-width: 100%;
-    max-height: clamp(16px, calc(13px + 0.75vw), 20px);
-    height: auto;
-  }
-
-  .utk-search-tabs .nav-link svg {
-    flex: 0 0 auto;
-    width: clamp(16px, calc(13px + 0.75vw), 20px);
-    height: clamp(16px, calc(13px + 0.75vw), 20px);
-  }
-
-  .utk-search-tabs__label {
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 359px) {
-  .utk-search-tabs .nav-link,
-  .utk-search-tabs .nav-link.active {
-    gap: 0.125rem;
-    padding-right: 0.125rem;
-    padding-left: 0.125rem;
-    font-size: var(--utk-homepage-supporting-font-size, 0.75rem);
-  }
-
-  .utk-search-tabs .nav-link img {
-    max-height: 14px;
-  }
-
-  .utk-search-tabs .nav-link svg {
-    width: 12px;
-    height: 12px;
-  }
-}
-
-@media (max-width: 575px) {
-  #search-bar-input,
-  #button-search {
-    font-size: var(--utk-homepage-supporting-font-size, 0.75rem);
   }
 }
