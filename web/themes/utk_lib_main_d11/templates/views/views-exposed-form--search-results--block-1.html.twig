@@ -28,10 +28,16 @@
             'placeholder': 'Search our website...',
             'id': 'site-search-input'
           }) %}
+
+          {% set wrapper = form.search_api_fulltext['#wrapper_attributes']|default({}) %}
+          {% set wrapper = wrapper|merge({
+            'class': wrapper.class|default([])|merge(['utk--search', 'm-0', 'px-0'])
+          }) %}
           
           {% set form = form|merge({
             'search_api_fulltext': form.search_api_fulltext|merge({
-              '#attributes': attributes
+              '#attributes': attributes,
+              '#wrapper_attributes': wrapper
             })
           }) %}
           
