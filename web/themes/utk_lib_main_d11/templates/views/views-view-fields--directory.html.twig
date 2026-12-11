@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Renders a department or service team and its roster.
+ */
+#}
+<section class="container-fluid py-3 utk-mobile-text-container">
+    <div class="max-row-width mx-auto px-0 px-md-3">
+        {% set roster_content %}
+            <div class="department-people-block directory-container">
+                {% if department_heads or department_members %}
+                    {{ include('@utk_lib_main_d11/templates/components/utk--department-people-grid.html.twig', {
+                        department_heads: department_heads,
+                        department_members: department_members,
+                        compact: true,
+                    }, with_context: false) }}
+                {% else %}
+                    <p class="mb-0">{{ 'No employees are listed for this department.'|t }}</p>
+                {% endif %}
+            </div>
+        {% endset %}
+        {{ include('@utk_lib_main_d11/templates/components/utk--panel-card.html.twig', {
+            title: department_title_link|default(fields.title.content),
+            card_content: roster_content,
+            variant: 'contact',
+            title_size: 'large',
+            linked_title: true,
+        }, with_context: false) }}
+    </div>
+</section>

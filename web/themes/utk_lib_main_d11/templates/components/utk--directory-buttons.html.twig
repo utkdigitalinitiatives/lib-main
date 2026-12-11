@@ -12,7 +12,7 @@
  *
  * Customizations:
  * - Displays the shared hero-panel button treatment for directory navigation.
- * - Includes links to key directories such as Department Directory, Subject Librarians, and Service Teams.
+ * - Links to the department contact list, employee roster, specialists, and service groups.
  * - Ensures proper alignment and spacing for both desktop and mobile layouts.
  *
  * @see template_preprocess()
@@ -21,20 +21,20 @@
 
 {% set directory_items = directory_items|default([
         {
-            button_title: 'Department Directory',
+            button_title: 'Department List'|t,
             url: '/directory'
         },
         {
-            button_title: 'Department Contact',
-            url: '/department-directory'
+            button_title: 'Employees by Department'|t,
+            url: '/directory/employees'
         },
         {
-            button_title: 'Subject Librarians',
+            button_title: 'Subject Specialists'|t,
             url: '/specialist-list'
         },
         {
-            button_title: 'Service Teams',
-            url: '/directory/service-teams'
+            button_title: 'Service Groups'|t,
+            url: '/directory/service-groups'
         }
     ])
 %}
