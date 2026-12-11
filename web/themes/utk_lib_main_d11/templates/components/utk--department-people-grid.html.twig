@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Displays Department Heads before Department Members.
+ */
+#}
+{% set compact = compact|default(false) %}
+<div class="directory-people-grid mt-3{{ compact ? ' gap-3' : '' }}">
+  {% for person in department_heads %}
+    {{ include('@utk_lib_main_d11/templates/components/utk--department-person-card.html.twig', {
+      person: person,
+      is_department_head: true,
+      card_classes: compact ? ['shadow-none'] : [],
+    }, with_context: false) }}
+  {% endfor %}
+  {% for person in department_members %}
+    {{ include('@utk_lib_main_d11/templates/components/utk--department-person-card.html.twig', {
+      person: person,
+      is_department_head: false,
+      card_classes: compact ? ['shadow-none'] : [],
+    }, with_context: false) }}
+  {% endfor %}
+</div>
