@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * UTK Custom - Search Results View template.
+ *
+ * This template is used to render the Search Results view with custom styling and layout.
+ *
+ * Available variables:
+ * - view: The view object being rendered.
+ * - title: The title of the view.
+ * - rows: The rendered rows of the view.
+ * - pager: The pager for navigating through multiple pages of results.
+ * - search_url: The base URL for the search functionality.
+ * - placeholder: The placeholder text for the search form.
+ *
+ * Customizations:
+ * - Includes a custom view header with the title of the search results.
+ * - Renders a search form with a placeholder for refining the search.
+ * - Displays the view rows in a structured layout.
+ * - Shows a "Nothing Found" message if no results are available.
+ * - Includes a pager for navigating through results if available.
+ *
+ * Included templates:
+ * - utk--page-hero.html.twig: Renders the shared page hero.
+ *
+ * @see views-view.html.twig
+ * @see template_preprocess_views_view()
+ */
+#}
+
+{% set title = view.title %}
+{% set hero_body %}
+  <div class='row max-row-width mx-auto pb-3'>
+      {{ exposed }}
+  </div>
+{% endset %}
+
+{% include "@utk_lib_main_d11/templates/components/utk--page-hero.html.twig" with {
+  title: title,
+  body_content: hero_body,
+  show_breadcrumb: false
+} %}
+<div class="container-fluid d-flex justify-content-center py-2 my-2">
+  <div class='d-flex justify-content-center'>
+    <div class='row utk-section-body text-smokey link-link px-2'>
+        {% if rows %}
+          {{ rows }}
+        {% else %}
+        {{ footer }}
+          <div class='py-4'>
+            <h3 class='d-flex justify-content-center fw-bold'>Nothing Found</h3>
+            <div class='d-flex justify-content-center'>Please search again above</div>
+          </div>
+        {% endif %}
+    </div>
+  </div>
+</div>
+<div class='pb-2 mb-2 text-smokey link-link'>
+{% if pager %}
+  {{ pager }}
+{% endif %}
+</div>
