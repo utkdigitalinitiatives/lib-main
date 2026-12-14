@@ -50,7 +50,7 @@ set classes = [
     {% set related_links = false %}
 {% endif %}
 <article {{ attributes.addClass(classes) }} id='utk-service'>
-    {{ include('@utk_lib_main_d11/templates/views/utk--page-hero.html.twig', {
+    {{ include('@utk_lib_main_d11/templates/components/utk--page-hero.html.twig', {
         title: node.label,
         image_src: hero_image_src|default(''),
         responsive_image_base: hero_responsive_image_base|default(''),

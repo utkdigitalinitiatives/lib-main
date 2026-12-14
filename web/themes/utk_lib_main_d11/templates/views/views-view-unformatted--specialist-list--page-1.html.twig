@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Displays each specialty with its librarian profile links.
+ */
+#}
+{% set specialist_list %}
+    <ul class="list-unstyled d-flex flex-column gap-2 mb-0 link-link utk-search-selector-thin">
+        {% for row in rows %}
+            <li>{{ row.content }}</li>
+        {% endfor %}
+    </ul>
+{% endset %}
+
+{% if title %}
+    <section class="utk--striped-background px-3 px-md-4 py-3 border-bottom">
+        <div class="row gy-2 gx-md-4">
+            <h2 class="col-md-5 utk-card-title--medium fw-semibold mb-0">{{ title }}</h2>
+            <div class="col-md-7">
+                {{ specialist_list }}
+            </div>
+        </div>
+    </section>
+{% else %}
+    {{ specialist_list }}
+{% endif %}

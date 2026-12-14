@@ -3,30 +3,36 @@
  * @file
  * UTK Custom - Department Person Card template.
  *
- * Renders a name-only directory card for a profile selected on a
- * Department node. Public profiles link to their employee page; private
+ * Renders a name and positions for a profile selected on a Department node.
+ * Public profiles link to their employee page; private
  * profiles render as non-interactive cards.
  *
  * Available variables:
  * - person: The selected Employee Profile node.
  * - is_department_head: Whether to display the Department Head label.
+ * - card_classes: Optional utilities for the card.
  */
 #}
 {% set has_public_profile = person.field_public_profile.value|default('0') == '1' %}
 {% set profile_url = has_public_profile ? path('entity.node.canonical', {node: person.id}) : null %}
 
 <div class="directory-person-column">
-  <div class="utk-glow-card{{ has_public_profile ? ' utk-glow-card-pointer' : '' }}">
+  <div class="{{ ['utk-glow-card', has_public_profile ? 'utk-glow-card-pointer' : '']|merge(card_classes|default([]))|join(' ')|trim }}">
     {% if profile_url %}
       <a href="{{ profile_url }}" class="utk-glow-card-link">
     {% else %}
       <div class="utk-glow-card-link">
     {% endif %}
       <div class="person-info">
-        <h4>{{ person.label }}</h4>
+        <h3 class="fs-6 fw-semibold mb-1 text-break">{{ person.label }}</h3>
         {% if is_department_head %}
           <span class="directory-role-pill">Department Head</span>
         {% endif %}
+        {% for position in person.field_position %}
+          {% if position.value|trim is not empty %}
+            <div class="small text-break">{{ position.value }}</div>
+          {% endif %}
+        {% endfor %}
       </div>
     {% if profile_url %}
       </a>

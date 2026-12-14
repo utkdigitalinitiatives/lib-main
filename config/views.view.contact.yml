@@ -24,7 +24,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Department Directory'
+      title: 'Department List'
       fields:
         title:
           id: title
@@ -363,7 +363,7 @@ display:
     position: 1
     display_options:
       display_extenders: {  }
-      path: department-directory
+      path: directory
     cache_metadata:
       max-age: -1
       contexts:

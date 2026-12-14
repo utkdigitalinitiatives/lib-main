@@ -60,14 +60,16 @@ name: 'Site Search'
 description: ''
 read_only: false
 field_settings:
-  changed:
-    label: Changed
-    datasource_id: 'entity:node'
-    property_path: changed
-    type: date
-    dependencies:
-      module:
-        - node
+  aggregated_field:
+    label: 'Aggregated field'
+    property_path: aggregated_field
+    type: solr_text_spellcheck
+    configuration:
+      type: union
+      separator: |+
+
+
+      fields: {  }
   full_page:
     label: 'Rendered HTML output'
     property_path: rendered_item
@@ -88,11 +90,47 @@ field_settings:
           service_page: ':default'
           space: ':default'
           webform: ':default'
+  node_grants:
+    label: 'Node access information'
+    property_path: search_api_node_grants
+    type: string
+    indexed_locked: true
+    type_locked: true
+    hidden: true
+  status:
+    label: Boolean
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
   title:
     label: Title
     datasource_id: 'entity:node'
     property_path: title
+    type: text
+    boost: 1.2
+    dependencies:
+      module:
+        - node
+  type:
+    label: 'Content type'
+    datasource_id: 'entity:node'
+    property_path: type
     type: string
+    dependencies:
+      module:
+        - node
+  uid:
+    label: 'Entity reference'
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    indexed_locked: true
+    type_locked: true
     dependencies:
       module:
         - node
@@ -118,16 +156,10 @@ processor_settings:
   add_url: {  }
   aggregated_field: {  }
   auto_aggregated_fulltext_field: {  }
-  custom_value: {  }
-  double_quote_workaround:
+  content_access:
     weights:
-      postprocess_query: 0
-      preprocess_index: -15
-      preprocess_query: -15
-    all_fields: true
-    fields:
-      - full_page
-    replacement: '|9999999998|'
+      preprocess_query: -30
+  custom_value: {  }
   entity_status: {  }
   entity_type: {  }
   highlight:
@@ -137,26 +169,39 @@ processor_settings:
     suffix: '</strong>'
     excerpt: true
     excerpt_always: false
-    excerpt_length: 511
+    excerpt_length: 500
     exclude_fields: {  }
     highlight: always
     highlight_partial: true
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: false
+    fields:
+      - full_page
+      - title
+    title: true
+    alt: true
+    tags:
+      b: 2.0
+      em: 1.5
+      h1: 5.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
+      u: 1.5
   language_with_fallback: {  }
   rendered_item: {  }
-  solr_boost_more_recent:
-    weights:
-      preprocess_query: 0
-    boosts:
-      changed:
-        boost: 1.1
-        resolution: NOW
-        m: '3.16e-11'
-        a: 0.1
-        b: 0.05
-        support_future_dates: false
   solr_date_range:
     weights:
       preprocess_index: 0
+  type_boost:
+    weights:
+      preprocess_index: 0
+    boosts:
+      'entity:node':
+        datasource_boost: 1.0
 tracker_settings:
   default:
     indexing_order: fifo

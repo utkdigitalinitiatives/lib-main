@@ -59,3 +59,7 @@
 
 # hiding linter for now
 .phpactor.json
+
+
+# prevent db dump
+*.sql.gz
