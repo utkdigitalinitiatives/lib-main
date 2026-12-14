@@ -40,7 +40,7 @@
     ] 
 %}
 
-<form id="utk--search-bar" name="utk--search-bar" class="utk--search max-row-width pt-3 my-lg-3 mx-auto">
+<div class="utk--search max-row-width pt-3 my-lg-3 mx-auto">
     <div class="utk-search-background p-3">
         <div class="d-flex justify-content-between align-items-center">
             <ul class="nav nav-tabs utk-search-tabs" role="tablist">
@@ -89,10 +89,10 @@
         </div>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="onesearch" role="tabpanel" aria-labelledby="onesearch-tab">
-                <div class="input-group">
+                <form id="utk--search-bar" name="utk--search-bar" class="input-group">
                     <input type="text" class="form-control" id="search-bar-input" placeholder="Search for books, articles, and more..." aria-label="Search with One Search" aria-describedby="button-search">
                     <button class="btn utk-blue-button px-md-3" type="submit" id="button-search">Submit</button>
-                </div>
+                </form>
             </div>
             <div class="tab-pane fade" id="site-search" role="tabpanel" aria-labelledby="site-search-tab">
                 {{ drupal_block('views_block:search_results-block_1', wrapper=false) }}
@@ -109,4 +109,4 @@
             </div>
         </div>
     </div>
-</form>
+</div>

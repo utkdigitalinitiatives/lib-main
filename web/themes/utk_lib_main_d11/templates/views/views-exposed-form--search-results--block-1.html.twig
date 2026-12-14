@@ -12,7 +12,7 @@
 #}
 
 <div {{ attributes.addClass('utk-search-filter-container p-0') }}>
-  <form {{ form.attributes.addClass('row g-0').setAttribute('aria-label', 'Search library resources').setAttribute('id', 'site-search-form').setAttribute('action', '/search-results') }}>
+  <div class="row g-0">
     {# Search field with button in an input group #}
       <div class="col input-group">
         {% if form.search_api_fulltext %}
@@ -25,7 +25,7 @@
           {% set attributes = form.search_api_fulltext['#attributes']|default({}) %}
           {% set attributes = attributes|merge({
             'class': attributes.class|default([])|merge(['form-control']),
-            'placeholder': 'Search our website...',
+            'placeholder': 'Search our site for services, spaces, and more...',
             'id': 'site-search-input'
           }) %}
 
@@ -77,5 +77,5 @@
         </div>
       {% endif %}
     {% endfor %}
-  </form>
+  </div>
 </div>
