@@ -37,7 +37,7 @@
 {% set has_details = not node.field_building_and_room_number.isEmpty or has_hours or not node.field_emails.isEmpty or not node.field_phone_numbers.isEmpty %}
 
 <article {{ attributes.addClass(classes) }} id='utk-service'>
-    {{ include('@utk_lib_main_d11/templates/views/utk--page-hero.html.twig', {
+    {{ include('@utk_lib_main_d11/templates/components/utk--page-hero.html.twig', {
         title: node.label,
         image_src: hero_image_src|default(''),
         image_alt: hero_image_alt|default(''),
