@@ -17,7 +17,7 @@
  *
  * Included templates:
  * - utk--page-hero.html.twig: Renders the shared page hero.
- * - utk--department-person-card.html.twig: Renders a selected profile.
+ * - utk--department-people-grid.html.twig: Renders department people.
  *
  * @see node.html.twig
  * @see utk_lib_main_d11_preprocess_node()
@@ -130,24 +130,10 @@
         <div class='container-fluid py-4 utk--striped-background text-smokey link-link utk-mobile-text-container'>
             <div class='max-row-width mx-auto px-0 px-md-3 department-people-block directory-container'>
                 <h2 class='utk-section-heading mt-0'>People</h2>
-                <div class='directory-people-grid mt-3'>
-                    {% if department_heads %}
-                        {% for person in department_heads %}
-                            {{ include('@utk_lib_main_d11/templates/components/utk--department-person-card.html.twig', {
-                                person: person,
-                                is_department_head: true,
-                            }, with_context: false) }}
-                        {% endfor %}
-                    {% endif %}
-                    {% if department_members %}
-                        {% for person in department_members %}
-                            {{ include('@utk_lib_main_d11/templates/components/utk--department-person-card.html.twig', {
-                                person: person,
-                                is_department_head: false,
-                            }, with_context: false) }}
-                        {% endfor %}
-                    {% endif %}
-                </div>
+                {{ include('@utk_lib_main_d11/templates/components/utk--department-people-grid.html.twig', {
+                    department_heads: department_heads,
+                    department_members: department_members,
+                }, with_context: false) }}
             </div>
         </div>
     {% endif %}

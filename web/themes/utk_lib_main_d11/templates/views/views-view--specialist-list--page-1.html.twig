@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Page layout for Subject Specialists.
+ */
+#}
+{{ include('@utk_lib_main_d11/templates/views/utk--page-hero.html.twig', {
+    title: view.title,
+}, with_context: false) }}
+
+<div class="utk-page-hero-panel utk-page-hero-panel--curved utk-page-hero-panel--compact-mobile">
+    <section class="container-fluid utk-page-hero-panel__section">
+        {{ include('@utk_lib_main_d11/templates/components/utk--directory-buttons.html.twig', {}, with_context: false) }}
+    </section>
+    {% if exposed %}
+        <section class="container-fluid utk-page-hero-panel__section">
+            <div class="utk-page-hero-panel__content">
+                {{ exposed }}
+            </div>
+        </section>
+    {% endif %}
+</div>
+
+<div class="container-fluid py-4 text-smokey utk-mobile-text-container">
+    <div class="max-row-width mx-auto px-0 px-md-3">
+        {% if rows %}
+            {{ rows }}
+        {% elseif empty %}
+            {{ empty }}
+        {% else %}
+            <p class="mb-0">{{ 'No subject specialists found.'|t }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if pager %}
+    <div class="pb-2 mb-2">
+        {{ pager }}
+    </div>
+{% endif %}
