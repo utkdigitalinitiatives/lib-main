@@ -402,7 +402,7 @@ display:
     position: 1
     display_options:
       display_extenders: {  }
-      path: specialist-list
+      path: directory/specialist-list
     cache_metadata:
       max-age: -1
       contexts:
